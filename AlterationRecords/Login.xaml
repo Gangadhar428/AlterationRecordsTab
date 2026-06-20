@@ -1,0 +1,62 @@
+﻿<Window x:Class="AlterationRecords.Login"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:AlterationRecords"
+        mc:Ignorable="d"
+        Title="Enter Credentials" Height="450" Width="800"
+        WindowStartupLocation="CenterScreen" Background="#FFFFFFFF" WindowState="Maximized" 
+        ResizeMode="NoResize" 
+        Icon="/AlterationRecords;component/Images/Medical-Army-Nurse-Male-Light.ico" 
+        xmlns:alterationrecords="clr-namespace:AlterationRecords;assembly=AlterationRecords" 
+        MouseLeftButtonDown="Window_MouseLeftButtonDown">
+    <Grid>
+        <Border Height="400" Width="350" HorizontalAlignment="Center" VerticalAlignment="Center" BorderBrush="#FFA9A9A9" BorderThickness="2">
+            <Grid Height="400" Width="350" Background="#FFD3D3D3">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="155" />
+                    <RowDefinition Height="120" />
+                    <RowDefinition />
+                    <RowDefinition Height="60" />
+                </Grid.RowDefinitions>
+                <Border Grid.ColumnSpan="2" Grid.Row="2" BorderBrush="#FFA9A9A9" BorderThickness="1" Height="1" VerticalAlignment="Top" Margin="0,20,0,0" />
+                <Border Grid.ColumnSpan="2" BorderBrush="#FFA9A9A9" Grid.Row="2" BorderThickness="1" Height="1" VerticalAlignment="Bottom" Margin="0,0,0,1" />
+                <Image Name="img" Source="Images/Login.png" Grid.ColumnSpan="2" Margin="2,2,2,2" />
+                <Grid Row="1" ColumnSpan="2">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition />
+                        <RowDefinition />
+                        <RowDefinition />
+                    </Grid.RowDefinitions>
+                    <Label Name="lbl" Content="User Name :" VerticalAlignment="Center" Margin="0,6,0,0" />
+                    <Label Name="pswd" Content="Password :" Grid.Row="1" VerticalAlignment="Center" Margin="6,0,0,0" />
+                    <TextBox Name="txtUserName" Grid.Column="1" VerticalAlignment="Top" Margin="20,10,5,0" VerticalContentAlignment="Top" Height="25" />
+                    <PasswordBox Name="pswdbox" Grid.Column="1" Grid.Row="1" VerticalAlignment="Bottom" Margin="20,5,5,3" VerticalContentAlignment="Top" Height="25" Visibility="Hidden" GotFocus="txtpswdbox_GotFocus" LostFocus="txtpswdbox_LostFocus" />
+                    <TextBox Name="txtpswdbox" Grid.Column="1" Grid.Row="1" VerticalAlignment="Bottom" Margin="20,5,5,3" VerticalContentAlignment="Top" Height="25" GotFocus="txtpswdbox_GotFocus" LostFocus="txtpswdbox_LostFocus" />
+                    <ComboBox Name="cmbxRole" Grid.Row="2" Grid.Column="1" Height="25" Margin="20,5,5,3" Visibility="Hidden">
+                        <ComboBoxItem IsSelected="True" Tag="0">Select Role</ComboBoxItem>
+                        <ComboBoxItem Tag="1">Sonabend</ComboBoxItem>
+                        <ComboBoxItem Tag="2">Supervisor</ComboBoxItem>
+                        <ComboBoxItem Tag="3">Broadman</ComboBoxItem>
+                        <ComboBoxItem Tag="4">Staff</ComboBoxItem>
+                        <ComboBoxItem Tag="5">Tailor</ComboBoxItem>
+                    </ComboBox>
+                    <ComboBox Name="cmbxTailor" Grid.Row="2" Grid.Column="1" Height="35" Margin="20,5,5,0" VerticalContentAlignment="Center" ItemsSource="{Binding Path=Tailor}">
+                        <ComboBoxItem IsSelected="True" Tag="0" Height="25">Select Tailor</ComboBoxItem>
+                    </ComboBox>
+                </Grid>
+                <Button Name="btnLogin" Content="Ok" Grid.Row="3" Grid.Column="1" HorizontalAlignment="Center" Margin="0,0,70,0" VerticalAlignment="Center" Width="80" IsDefault="True" Click="btnLogin_Click" />
+                <Button Name="btnCancel" Content="Cancel" Grid.Row="3" Grid.Column="1" HorizontalAlignment="Center" Margin="100,0,0,0" VerticalAlignment="Center" Width="80" IsCancel="True" Click="btnCancel_Click" />
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

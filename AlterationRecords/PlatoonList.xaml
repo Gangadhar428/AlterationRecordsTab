@@ -1,0 +1,77 @@
+﻿<Window x:Class="AlterationRecords.PlatoonList"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:AlterationRecords"
+        mc:Ignorable="d"
+        Title="PlatoonList" Height="450" Width="800" xmlns:L="clr-namespace:AlterationRecords.LoadingControl.Control" 
+        WindowStartupLocation="CenterScreen" WindowStyle="SingleBorderWindow" Icon="/AlterationRecords;component/Images/Medical-Army-Nurse-Male-Light.ico" 
+        ResizeMode="NoResize" WindowState="Maximized" xmlns:alterationrecords="clr-namespace:AlterationRecords" MouseLeftButtonDown="Window_MouseLeftButtonDown" Loaded="Window_Loaded">
+    <Grid>
+        <Panel.Background>
+            <ImageBrush ImageSource="Images/Screen.png" Opacity="0.6" />
+        </Panel.Background>
+        <Grid.RowDefinitions>
+            <RowDefinition />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <TabControl Name="tcMeasurement" Style="{StaticResource TabcontrolStyles}">
+            <TabItem Name="TiBlueCoat" DockPanel.Dock="Left" Style="{StaticResource BlueCoatTabItemStyle}">
+                <Grid Margin="15,10,0,0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition />
+                    </Grid.RowDefinitions>
+                    <ScrollViewer>
+                        <Grid Name="grdMenu" Row="0" Margin="0,0,0,0" VerticalAlignment="Top" HorizontalAlignment="Left">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="auto" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition />
+                            </Grid.RowDefinitions>
+                            <Label Name="lblMsg" Visibility="Hidden" Grid.ColumnSpan="3" />
+                            <TextBlock Name="lblMessage" Style="{StaticResource LinkButton}" />
+                        </Grid>
+                    </ScrollViewer>
+                    <L:LoadingAnimation x:Name="loading" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Hidden" />
+                </Grid>
+            </TabItem>
+            <TabItem Name="TiGreencoat" DockPanel.Dock="Left" Style="{StaticResource GreenCoatDisabledTabItemStyle}" IsEnabled="False" />
+            <TabItem Name="tiBlueTrou" DockPanel.Dock="Left" Style="{StaticResource BlueTrouDisabledTabItemStyle}" IsEnabled="False" />
+            <TabItem Name="tiGreenTrou" DockPanel.Dock="Left" Style="{StaticResource GreenTrouDisabledTabItemStyle}" IsEnabled="False" />
+            <TabItem DockPanel.Dock="Right" Style="{StaticResource TabHomeButtonStyle}" ToolTip="Home" MouseUp="btnHome_Click" />
+            <TabItem Name="tiMore" Header="More" DockPanel.Dock="Right" Style="{StaticResource MoreTabDisabledItemStyle}" />
+            <TabItem Name="tiCam" Header="Cam" DockPanel.Dock="Right" Style="{StaticResource CamTabDisabledItemStyle}" IsEnabled="False" />
+        </TabControl>
+        <Grid Row="1" Background="#8D1717">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition Width="5" />
+                <ColumnDefinition />
+                <ColumnDefinition Width="5" />
+                <ColumnDefinition />
+                <ColumnDefinition Width="5" />
+                <ColumnDefinition />
+                <ColumnDefinition Width="5" />
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+            <Button Name="btnNotes" Content="Alerts" Style="{StaticResource RedButtonStyle}" Click="btnNotes_Click" />
+            <Button Name="btnPlatoon" Content="Platoon Report" Grid.Column="2" Style="{StaticResource RedButtonStyle}" />
+            <Button Name="btnReset" Content="Reports" Grid.Column="4" Style="{StaticResource RedButtonStyle}" Click="btnReset_Click" PreviewMouseDown="btn_PreviewMouseDown" />
+            <TextBlock Grid.Column="8" VerticalAlignment="Center" HorizontalAlignment="Center">
+        <Button Name="btnSubmit" Content="CONFIRM" Style="{StaticResource RedButtonStyle}" Click="btnSubmit_Click" /> <Button Name="btnGreenCheck" Margin="-30,0,5,13" Style="{StaticResource RoundedCheckButton}" Visibility="Hidden"><Control.Background><ImageBrush ImageSource="Images/25X25_Tick.png" /></Control.Background></Button></TextBlock>
+            <TextBlock Grid.Column="6" Background="#FFFFFFFF">
+        <Grid Visibility="Hidden">
+          <Label Style="{StaticResource EllipseTextblock}" Margin="48,5,0,3" HorizontalAlignment="Center" />
+          <Button Content="+" Style="{StaticResource RoundedGlassButton}" Margin="-10,2,0,0" />
+          <Button Content="-" Style="{StaticResource RoundedGlassButton}" Margin="110,2,0,1" />
+        </Grid>
+            </TextBlock>
+            <TextBlock Grid.Column="1" Background="#CD7F34" />
+            <TextBlock Grid.Column="3" Background="#CD7F34" />
+            <TextBlock Grid.Column="5" Background="#CD7F34" />
+            <TextBlock Grid.Column="7" Background="#CD7F34" />
+        </Grid>
+    </Grid>
+</Window>

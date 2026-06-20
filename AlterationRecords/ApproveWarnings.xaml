@@ -1,0 +1,111 @@
+﻿<Window x:Class="AlterationRecords.ApproveWarnings"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:AlterationRecords"
+        mc:Ignorable="d"
+        Title="AlterationRecords" Height="450" Width="800" 
+        xmlns:L="clr-namespace:AlterationRecords.LoadingControl.Control" 
+        WindowStartupLocation="CenterScreen" WindowStyle="SingleBorderWindow" 
+        ResizeMode="NoResize" Icon="/AlterationRecords;component/Images/Medical-Army-Nurse-Male-Light.ico" 
+        WindowState="Maximized" xmlns:alterationrecords="clr-namespace:AlterationRecords" 
+        MouseLeftButtonDown="Window_MouseLeftButtonDown" Loaded="Window_Loaded" Closing="Window_Closing">
+    <FrameworkElement.Resources>
+        <ResourceDictionary>
+            <LinearGradientBrush x:Key="NormalBrush" StartPoint="0,0" EndPoint="0,1">
+                <GradientBrush.GradientStops>
+                    <GradientStopCollection>
+                        <GradientStop Offset="0.0" Color="#FFF0EDED" />
+                        <GradientStop Offset="1.0" Color="#FFE1E0E0" />
+                    </GradientStopCollection>
+                </GradientBrush.GradientStops>
+            </LinearGradientBrush>
+        </ResourceDictionary>
+    </FrameworkElement.Resources>
+    <Grid>
+        <Panel.Background>
+            <ImageBrush ImageSource="Images/Screen.png" />
+        </Panel.Background>
+        <Grid.RowDefinitions>
+            <RowDefinition />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <TabControl Name="tcMeasurement" Grid.ColumnSpan="2" Style="{StaticResource TabcontrolStyles}">
+            <TabItem Name="TiBlueCoat" DockPanel.Dock="Left" Style="{StaticResource BlueCoatTabItemStyle}" Height="Auto">
+                <Grid Name="grdItemContent" Margin="0,4,0,0" VerticalAlignment="Top" Height="Auto">
+                    <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" VerticalAlignment="Top">
+                        <Border Height="Auto" Width="350" Margin="25,5,0,0" HorizontalAlignment="Left" BorderBrush="#FFA9A9A9" BorderThickness="2">
+                            <Grid VerticalAlignment="Top">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="155" />
+                                    <RowDefinition Height="70" />
+                                    <RowDefinition />
+                                    <RowDefinition Height="60" />
+                                </Grid.RowDefinitions>
+                                <Label Name="lblHead" Content="Enter Credentials" FontWeight="bold" />
+                                <Image Name="img" Source="Images/Login.png" Grid.Row="1" Grid.ColumnSpan="2" />
+                                <Grid Row="2" ColumnSpan="2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition />
+                                        <RowDefinition />
+                                    </Grid.RowDefinitions>
+                                    <Label Name="lbl" Content="User Name :" VerticalAlignment="Top" Margin="0,10,0,0" />
+                                    <Label Name="pswd" Content="Password :" Grid.Row="2" VerticalAlignment="Bottom" Margin="6,0,0,0" />
+                                    <TextBox Name="txtUserName" Grid.Column="1" VerticalAlignment="Top" Margin="20,14,5,0" />
+                                    <PasswordBox Name="pswdbox" Grid.Column="1" Grid.Row="2" VerticalAlignment="Bottom" Margin="20,5,5,3" Visibility="Hidden" GotFocus="txtpswdbox_GotFocus" LostFocus="txtpswdbox_LostFocus" />
+                                    <TextBox Name="txtpswdbox" Grid.Column="1" Grid.Row="1" VerticalAlignment="Bottom" Margin="20,5,5,3" VerticalContentAlignment="Top" Height="25" GotFocus="txtpswdbox_GotFocus" LostFocus="txtpswdbox_LostFocus" />
+                                </Grid>
+                                <Button Name="btnLogin" Content="Ok" Grid.Row="4" Grid.Column="1" HorizontalAlignment="Center" Margin="0,0,70,0" VerticalAlignment="Center" Width="80" IsDefault="True" Click="btnLogin_Click" PreviewMouseDown="btnLogin_PreviewMouseDown" />
+                            </Grid>
+                        </Border>
+                    </ScrollViewer>
+                    <L:LoadingAnimation x:Name="loading" VerticalAlignment="Center" Visibility="Hidden" HorizontalAlignment="Center" />
+                </Grid>
+            </TabItem>
+            <TabItem Name="TiGreencoat" DockPanel.Dock="Left" Style="{StaticResource GreenCoatDisabledTabItemStyle}" IsEnabled="False" />
+            <TabItem Name="tiBlueTrou" DockPanel.Dock="Left" Style="{StaticResource BlueTrouDisabledTabItemStyle}" IsEnabled="False" />
+            <TabItem Name="tiGreenTrou" DockPanel.Dock="Left" Style="{StaticResource GreenTrouDisabledTabItemStyle}" IsEnabled="False" />
+            <TabItem DockPanel.Dock="Right" Style="{StaticResource TabHomeButtonStyle}" ToolTip="Home" MouseUp="btnHome_Click" />
+            <TabItem Name="tiMore" Header="More" DockPanel.Dock="Right" Style="{StaticResource MoreTabDisabledItemStyle}" IsEnabled="False" />
+            <TabItem Name="tiCam" Header="Cam" DockPanel.Dock="Right" Style="{StaticResource CamTabDisabledItemStyle}" IsEnabled="False" />
+        </TabControl>
+        <Grid Row="1" Background="#8D1717">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition Width="5" />
+                <ColumnDefinition />
+                <ColumnDefinition Width="5" />
+                <ColumnDefinition />
+                <ColumnDefinition Width="5" />
+                <ColumnDefinition />
+                <ColumnDefinition Width="5" />
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+            <Button Name="btnNotes" Content="Alerts" Style="{StaticResource RedButtonStyle}" Click="btnNotes_Click" PreviewMouseDown="btnReset_PreviewMouseDown" />
+            <Button Name="btnPlatoon" Content="Platoon Report" Grid.Column="2" Style="{StaticResource RedButtonStyle}" Click="btnPlatoon_Click" PreviewMouseDown="btnReset_PreviewMouseDown" />
+            <Button Name="btnReset" Content="Reports" Grid.Column="4" Style="{StaticResource RedButtonStyle}" Click="btnReset_Click" PreviewMouseDown="btnReset_PreviewMouseDown" />
+            <Button Name="btnSubmit" Content="CONFIRM" Grid.Column="8" Style="{StaticResource RedButtonStyle}" Click="btnSubmit_Click" />
+            <TextBlock Grid.Column="6" Background="#FFFFFFFF">
+        <Grid Visibility="Hidden">
+          <Label Style="{StaticResource EllipseTextblock}" Margin="48,5,0,3" HorizontalAlignment="Center" />
+          <Button Content="+" Style="{StaticResource RoundedGlassButton}" Margin="-10,2,0,0" />
+          <Button Content="-" Style="{StaticResource RoundedGlassButton}" Margin="110,2,0,1" />
+        </Grid>
+            </TextBlock>
+            <TextBlock Grid.Column="1" Background="#CD7F34" />
+            <TextBlock Grid.Column="3" Background="#CD7F34" />
+            <TextBlock Grid.Column="5" Background="#CD7F34" />
+            <TextBlock Grid.Column="7" Background="#CD7F34" />
+        </Grid>
+    </Grid>
+</Window>

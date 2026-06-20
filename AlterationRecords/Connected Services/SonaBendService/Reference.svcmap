@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" ID="2fdf04ec-bcfe-406f-a5f2-c905da0339c9" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://localhost/AlterationRecordsService/SonaBendService.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="SonaBendService.xsd" MetadataType="Schema" ID="4d482350-b2a8-4e1f-ae38-bdae070c11da" SourceId="1" SourceUrl="http://localhost/AlterationRecordsService/SonaBendService.svc?xsd=xsd0" />
+    <MetadataFile FileName="SonaBendService.disco" MetadataType="Disco" ID="107a4288-d678-4ec8-95d3-6d8421f23e20" SourceId="1" SourceUrl="http://localhost/AlterationRecordsService/SonaBendService.svc?disco" />
+    <MetadataFile FileName="SonaBendService1.xsd" MetadataType="Schema" ID="24667039-4c97-4b50-b6a0-e458a7de8903" SourceId="1" SourceUrl="http://localhost/AlterationRecordsService/SonaBendService.svc?xsd=xsd3" />
+    <MetadataFile FileName="SonaBendService.wsdl" MetadataType="Wsdl" ID="1c7d3be9-832a-4944-95d9-2adfb1d2d428" SourceId="1" SourceUrl="http://localhost/AlterationRecordsService/SonaBendService.svc?wsdl" />
+    <MetadataFile FileName="SonaBendService2.xsd" MetadataType="Schema" ID="a180fbf3-9dfb-4ab3-92e4-1ac62a3e1e1f" SourceId="1" SourceUrl="http://localhost/AlterationRecordsService/SonaBendService.svc?xsd=xsd2" />
+    <MetadataFile FileName="SonaBendService3.xsd" MetadataType="Schema" ID="e74c93a6-5338-496c-bd48-d210ed575087" SourceId="1" SourceUrl="http://localhost/AlterationRecordsService/SonaBendService.svc?xsd=xsd1" />
+    <MetadataFile FileName="SonaBendService4.xsd" MetadataType="Schema" ID="5becc65d-c4d0-4ad0-b5b0-fa389e0c6aa4" SourceId="1" SourceUrl="http://localhost/AlterationRecordsService/SonaBendService.svc?xsd=xsd4" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

@@ -1,0 +1,108 @@
+﻿<Window x:Class="AlterationRecords.AlterationDetails"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:AlterationRecords"
+        mc:Ignorable="d" Height="450" Width="800" 
+        xmlns:L="clr-namespace:AlterationRecords.LoadingControl.Control" 
+        Title="AlterationRecords" WindowStartupLocation="CenterScreen" 
+        WindowStyle="SingleBorderWindow" 
+        Icon="/AlterationRecords;component/Images/Medical-Army-Nurse-Male-Light.ico" 
+        ResizeMode="NoResize" WindowState="Maximized" 
+        xmlns:alterationrecords="clr-namespace:AlterationRecords" MouseLeftButtonDown="Window_MouseLeftButtonDown" Closing="Window_Closing" 
+        Loaded="Window_Loaded">
+    <Grid>
+        <Panel.Background>
+            <ImageBrush ImageSource="Images/Screen.png" Opacity="0.6" />
+        </Panel.Background>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition />
+        </Grid.ColumnDefinitions>
+        <TabControl Grid.ColumnSpan="2" Style="{StaticResource TabcontrolStyles}">
+            <TabItem DockPanel.Dock="Left" Style="{StaticResource BlueCoatTabItemStyle}" Background="#FFFFFFFF">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="30" />
+                        <RowDefinition />
+                        <RowDefinition Height="40" />
+                    </Grid.RowDefinitions>
+                    <StackPanel>
+                        <Grid Name="Grid">
+                            <Grid.RowDefinitions>
+                                <RowDefinition />
+                                <RowDefinition />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="170" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Popup Name="NumpadPopup" HorizontalAlignment="Right" StaysOpen="True" Grid.Row="1" Grid.ColumnSpan="3" PopupAnimation="Fade" AllowsTransparency="True" IsOpen="True" Placement="Relative" PlacementRectangle="1000,0,0,0" Height="Auto">
+                                <Border BorderBrush="#FFF5F5DC" BorderThickness="5" Background="#0B1618" CornerRadius="12">
+                                    <Grid Width="314" HorizontalAlignment="Center">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="10" />
+                                            <ColumnDefinition Width="98" />
+                                            <ColumnDefinition Width="98" />
+                                            <ColumnDefinition Width="98" />
+                                            <ColumnDefinition Width="10" />
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="70" />
+                                            <RowDefinition Height="98" />
+                                            <RowDefinition Height="98" />
+                                            <RowDefinition Height="98" />
+                                            <RowDefinition Height="98" />
+                                            <RowDefinition Height="95" />
+                                        </Grid.RowDefinitions>
+                                        <TextBox Name="txtnum" Width="280" Height="50" Grid.Column="1" Grid.ColumnSpan="3" Style="{StaticResource TextBoxStyle1}" Focusable="True" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,10,0,0" MaxLength="4" GotKeyboardFocus="txtnum_GotKeyboardFocus" />
+                                        <Button Name="btn1" Content="1" Grid.Row="1" Grid.Column="1" Style="{StaticResource Numpad1Style}" Click="btnOne_Click" />
+                                        <Button Name="btn2" Content="2" Grid.Row="1" Grid.Column="2" Style="{StaticResource Numpad2Style}" Click="btnOne_Click" />
+                                        <Button Name="btn3" Content="3" Grid.Row="1" Grid.Column="3" Style="{StaticResource Numpad3Style}" Click="btnOne_Click" />
+                                        <Button Name="btn4" Content="4" Grid.Row="2" Grid.Column="1" Style="{StaticResource Numpad4Style}" Click="btnOne_Click" />
+                                        <Button Name="btn5" Content="5" Grid.Row="2" Grid.Column="2" Style="{StaticResource Numpad5Style}" Click="btnOne_Click" />
+                                        <Button Name="btn6" Content="6" Grid.Row="2" Grid.Column="3" Style="{StaticResource Numpad6Style}" Click="btnOne_Click" />
+                                        <Button Name="btn7" Content="7" Grid.Row="3" Grid.Column="1" Style="{StaticResource Numpad7Style}" Click="btnOne_Click" />
+                                        <Button Name="btn8" Content="8" Grid.Row="3" Grid.Column="2" Style="{StaticResource Numpad8Style}" Click="btnOne_Click" />
+                                        <Button Name="btn9" Content="9" Grid.Row="3" Grid.Column="3" Style="{StaticResource Numpad9Style}" Click="btnOne_Click" />
+                                        <Button Name="btn0" Content="0" Grid.Row="4" Grid.Column="1" Style="{StaticResource Numpad0Style}" Click="btnOne_Click" />
+                                        <Button Name="btnDel" Content="Del" Grid.Row="4" Grid.Column="2" Style="{StaticResource NumpadxStyle}" Click="btnDel_Click" />
+                                        <Button Name="btnADD" Content="ADD" Grid.Row="4" Grid.Column="3" Style="{StaticResource NumpadADDStyle}" Click="btnADD_Click" />
+                                        <Button Name="btnDone" Content="Done" Grid.Row="5" Grid.Column="1" Grid.ColumnSpan="3" Style="{StaticResource NumpadEnterButtonStyle}" IsDefault="True" Click="btnEnter_Click" />
+                                    </Grid>
+                                </Border>
+                            </Popup>
+                        </Grid>
+                    </StackPanel>
+                    <L:LoadingAnimation x:Name="loading" Width="50" Height="50" HorizontalAlignment="Center" Grid.RowSpan="3" Visibility="Hidden" VerticalAlignment="Center" />
+                    <StackPanel Name="stkPnl" Height="495">
+                        <Popup Name="AlterationDetailPopup" IsOpen="False" StaysOpen="True" PopupAnimation="Fade" AllowsTransparency="True" Width="600" Height="495" Placement="Relative" PlacementRectangle="30,0,0,0">
+                            <Border>
+                                <Border.Background>
+                                    <ImageBrush ImageSource="Images/PopUp_Box.png" />
+                                </Border.Background>
+                                <ScrollViewer Name="scrvwr" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" Margin="15,-5,25,0" Height="390" BorderThickness="1" BorderBrush="#FF000000">
+                                    <Grid Name="grdPopup" Margin="0,0,20,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition />
+                                            <ColumnDefinition />
+                                            <ColumnDefinition Width="auto" />
+                                        </Grid.ColumnDefinitions>
+                                    </Grid>
+                                </ScrollViewer>
+                            </Border>
+                        </Popup>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+            <TabItem DockPanel.Dock="Left" Style="{StaticResource GreenCoatDisabledTabItemStyle}" />
+            <TabItem DockPanel.Dock="Left" Style="{StaticResource BlueTrouDisabledTabItemStyle}" />
+            <TabItem DockPanel.Dock="Left" Style="{StaticResource GreenTrouDisabledTabItemStyle}" />
+            <TabItem DockPanel.Dock="Right" Style="{StaticResource TabHomeButtonStyle}" ToolTip="Home" MouseUp="TabItem_MouseUp" PreviewMouseDown="TabItem_PreviewMouseDown" />
+            <TabItem Header="More" DockPanel.Dock="Right" Style="{StaticResource MoreTabDisabledItemStyle}" />
+            <TabItem Header="Cam" DockPanel.Dock="Right" Style="{StaticResource CamTabDisabledItemStyle}" />
+        </TabControl>
+    </Grid>
+</Window>

@@ -1,0 +1,89 @@
+﻿<Window x:Class="AlterationRecords.AddRecruit"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:AlterationRecords"
+        mc:Ignorable="d"
+        Title="Add Recruit" Height="450" Width="800" WindowStartupLocation="CenterScreen" 
+        Icon="/AlterationRecords;component/Images/Medical-Army-Nurse-Male-Light.ico" 
+        ResizeMode="NoResize" WindowState="Maximized" WindowStyle="SingleBorderWindow" 
+        xmlns:alterationrecords="clr-namespace:AlterationRecords;assembly=AlterationRecords" 
+        MouseLeftButtonDown="Window_MouseLeftButtonDown" Loaded="Window_Loaded">
+    <Grid>
+        <Panel.Background>
+            <ImageBrush ImageSource="Images/Screen.png" Opacity="0.6" />
+        </Panel.Background>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <TabControl Grid.ColumnSpan="2" Style="{StaticResource TabcontrolStyles}">
+            <TabItem Name="TiBlueCoat" DockPanel.Dock="Left" Style="{StaticResource BlueCoatTabItemStyle}" Background="#FFFFFFFF">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="30" />
+                        <RowDefinition />
+                        <RowDefinition Height="40" />
+                    </Grid.RowDefinitions>
+                    <StackPanel>
+                        <Popup Name="AlterationDetailPopup" IsOpen="True" StaysOpen="True" PopupAnimation="Fade" AllowsTransparency="True" Width="500" Height="495" Placement="Relative" PlacementRectangle="30,0,0,0">
+                            <Border>
+                                <Border.Background>
+                                    <ImageBrush ImageSource="Images/PopUp_Box.png" />
+                                </Border.Background>
+                                <Grid Name="grdPopup" Margin="15,25,25,40">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="120" />
+                                        <ColumnDefinition />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition />
+                                        <RowDefinition />
+                                        <RowDefinition />
+                                        <RowDefinition />
+                                        <RowDefinition />
+                                        <RowDefinition />
+                                        <RowDefinition />
+                                        <RowDefinition />
+                                        <RowDefinition />
+                                    </Grid.RowDefinitions>
+                                    <Label Name="lblAddNew" Content="Add New" Style="{StaticResource LabelStyle}" />
+                                    <Label Name="lblFirstName" Content="First:" Grid.Row="1" Style="{StaticResource LabelStyle1}" />
+                                    <Label Name="lbllastName" Content="Last:" Grid.Row="2" Style="{StaticResource LabelStyle1}" />
+                                    <Label Name="lblLastFour" Content="SSN Last Four:" Grid.Row="3" Style="{StaticResource LabelStyle1}" />
+                                    <Label Name="lblPlatoon" Content="Platoon:" Grid.Row="4" Style="{StaticResource LabelStyle1}" />
+                                    <Label Name="lblSchool" Content="School:" Grid.Row="5" Style="{StaticResource LabelStyle1}" />
+                                    <TextBox Name="txtFirstName" Grid.Column="1" Grid.Row="1" Height="25" Width="250" HorizontalAlignment="Left" VerticalAlignment="Top" MaxLength="128" FontFamily="Verdana" PreviewGotKeyboardFocus="txtFirstName_PreviewGotKeyboardFocus" GotFocus="txtFirstName_GotFocus" />
+                                    <TextBox Name="txtLastName" Grid.Column="1" Grid.Row="2" Height="25" Width="250" HorizontalAlignment="Left" VerticalAlignment="Top" MaxLength="128" FontFamily="Verdana" />
+                                    <TextBox Name="txtLastFour" Grid.Column="1" Grid.Row="3" Height="25" Width="250" HorizontalAlignment="Left" VerticalAlignment="Top" MaxLength="4" FontFamily="Verdana" />
+                                    <ComboBox Name="cmbxplatoon" Grid.Column="1" Grid.Row="4" Height="28" VerticalAlignment="Top" HorizontalAlignment="Left">
+                                        <ComboBoxItem IsSelected="True" Content="Select Platoon" Tag="0" />
+                                    </ComboBox>
+                                    <Label Name="lblSchoolText" Grid.Row="5" Grid.Column="1" Height="28" VerticalAlignment="Top" HorizontalAlignment="Left" />
+                                    <TextBlock Name="txtblckActive" Grid.Row="6">
+                    <RadioButton Name="rbtnActive" GroupName="Active" Content="Active" Style="{StaticResource RadioButtonStyle}" Margin="10,0,0,10" IsChecked="True" FontFamily="Verdana" FontSize="12" HorizontalAlignment="Center" FlowDirection="RightToLeft" />
+                                    </TextBlock>
+                                    <TextBlock Name="txtblckReserve" Grid.Row="6" Grid.Column="1">
+                    <RadioButton Name="rbtnReserve" GroupName="Active" Content="Reserve" Style="{StaticResource RadioButtonStyle}" Margin="10,0,0,10" FontFamily="Verdana" FontSize="12" HorizontalAlignment="Center" FlowDirection="RightToLeft" />
+                                    </TextBlock>
+                                    <Button Name="txtblckClose" Content="X" Grid.Column="1" HorizontalAlignment="Right" Style="{StaticResource GlassButton}" Width="25" Height="30" Foreground="#FFFF0000" Margin="0,0,8,0" Visibility="Hidden" Click="txtblckClose_Click" />
+                                    <Button Name="btnSave" Content="SAVE" Grid.Column="1" Grid.Row="8" Style="{StaticResource GlassButton1}" Foreground="#FFFF0000" Margin="0,0,8,15" IsDefault="True" Click="btnSave_Click" />
+                                </Grid>
+                            </Border>
+                        </Popup>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+            <TabItem DockPanel.Dock="Left" Style="{StaticResource GreenCoatDisabledTabItemStyle}" />
+            <TabItem DockPanel.Dock="Left" Style="{StaticResource BlueTrouDisabledTabItemStyle}" />
+            <TabItem DockPanel.Dock="Left" Style="{StaticResource GreenTrouDisabledTabItemStyle}" />
+            <TabItem DockPanel.Dock="Right" Style="{StaticResource TabHomeButtonStyle}" ToolTip="Home" MouseUp="TabItem_MouseUp" />
+            <TabItem Header="More" DockPanel.Dock="Right" Style="{StaticResource MoreTabDisabledItemStyle}" />
+            <TabItem Header="Cam" DockPanel.Dock="Right" Style="{StaticResource CamTabDisabledItemStyle}" />
+        </TabControl>
+    </Grid>
+</Window>

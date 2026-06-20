@@ -1,0 +1,416 @@
+﻿<Window x:Class="AlterationRecords.BRCMeasurements"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:AlterationRecords"
+        mc:Ignorable="d"
+        Title="BRC Measurement Section" Height="450" Width="800"
+        xmlns:L="clr-namespace:AlterationRecords.LoadingControl.Control" 
+        WindowStartupLocation="CenterScreen" WindowStyle="SingleBorderWindow"
+        Icon="/AlterationRecords;component/Images/Medical-Army-Nurse-Male-Light.ico" 
+        ResizeMode="NoResize" WindowState="Maximized" xmlns:alterationrecords="clr-namespace:AlterationRecords"
+        MouseLeftButtonDown="Window_MouseLeftButtonDown" Loaded="Window_Loaded">
+    <FrameworkElement.Resources>
+        <ResourceDictionary>
+            <LinearGradientBrush x:Key="NormalBrush" StartPoint="0,0" EndPoint="0,1">
+                <GradientBrush.GradientStops>
+                    <GradientStopCollection>
+                        <GradientStop Offset="0.0" Color="#FFF0EDED" />
+                        <GradientStop Offset="1.0" Color="#FFE1E0E0" />
+                    </GradientStopCollection>
+                </GradientBrush.GradientStops>
+            </LinearGradientBrush>
+        </ResourceDictionary>
+    </FrameworkElement.Resources>
+    <Grid>
+        <Panel.Background>
+            <ImageBrush ImageSource="Images/Screen.png" />
+        </Panel.Background>
+        <Grid.RowDefinitions>
+            <RowDefinition />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <TabControl Name="tcMeasurement" Grid.ColumnSpan="2" Style="{StaticResource TabcontrolStyles}" SelectionChanged="tcMeasurement_SelectionChanged">
+            <TabItem Name="TiBlueCoat" DockPanel.Dock="Left" Style="{StaticResource BlueCoatTabItemStyle}">
+                <Grid Background="#deebf7">
+                    <Grid Name="grdItemContent" Margin="0,4,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition />
+                            <ColumnDefinition />
+                            <ColumnDefinition />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition />
+                        </Grid.RowDefinitions>
+                        <StackPanel Background="{StaticResource NormalBrush}" Orientation="Horizontal" Grid.ColumnSpan="4">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                            </Grid>
+                        </StackPanel>
+                        <Label Name="lblName" Content="John Smith" Style="{StaticResource LabelStyle}" />
+                        <Label Name="lblID" Content="4114" Grid.Column="1" Style="{StaticResource LabelStyle}" />
+                        <Label Name="lblAR" Grid.Column="1" Content="A" Margin="-50,0,0,0" VerticalContentAlignment="Center" Style="{StaticResource IncrementLabelAR}" />
+                        <Image Name="imgPFC" Grid.Column="1" Source="Images/PFC.png" Width="35" Height="30" Margin="0,0,0,0" Visibility="Hidden" />
+                        <Label Name="lblDate" Grid.Column="2" Style="{StaticResource LabelStyle}" Width="100" HorizontalAlignment="Left" Height="Auto" VerticalContentAlignment="Center" />
+                        <Label Name="lblSe" Content="| " Grid.Column="2" HorizontalAlignment="Center" />
+                        <Label Name="lblNum" Content="PLT2101" Grid.Column="3" HorizontalAlignment="Right" Style="{StaticResource LabelStyle}" />
+                        <ScrollViewer Grid.Row="1" Grid.ColumnSpan="3" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                            <Grid Name="grdMeasurementItems" Row="1" ColumnSpan="3" Margin="5,10,5,5" VerticalAlignment="Top">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition />
+                                    <ColumnDefinition />
+                                    <ColumnDefinition />
+                                </Grid.ColumnDefinitions>
+                            </Grid>
+                        </ScrollViewer>
+                    </Grid>
+                </Grid>
+            </TabItem>
+            <TabItem Name="TiGreencoat" DockPanel.Dock="Left" Style="{StaticResource GreenCoatTabItemStyle}">
+                <Grid Background="#e2f0d9">
+                    <Grid Margin="0,4,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition />
+                            <ColumnDefinition />
+                            <ColumnDefinition />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition />
+                        </Grid.RowDefinitions>
+                        <StackPanel Background="{StaticResource NormalBrush}" Orientation="Horizontal" Grid.ColumnSpan="4">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition />
+                                    <ColumnDefinition />
+                                    <ColumnDefinition />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                            </Grid>
+                        </StackPanel>
+                        <Label Name="lblGCoatName" Content="John Smith" Style="{StaticResource LabelStyle}" />
+                        <Label Name="lblGCoatID" Content="4114" Grid.Column="1" Style="{StaticResource LabelStyle}" />
+                        <Label Name="lblGCAR" Grid.Column="1" Content="A" Margin="-50,0,0,0" VerticalContentAlignment="Center" Style="{StaticResource IncrementLabelAR}" />
+                        <Image Name="imgGCPFC" Grid.Column="1" Source="Images/PFC.png" Width="35" Height="30" Margin="0,0,0,0" Visibility="Hidden" />
+                        <Label Name="lblGCDate" Grid.Column="2" Style="{StaticResource LabelStyle}" Width="100" HorizontalAlignment="Left" Height="Auto" VerticalContentAlignment="Center" />
+                        <Label Name="lblGCSe" Content="| " Grid.Column="2" HorizontalAlignment="Center" />
+                        <Label Name="lblGCoatNum" Content="PLT2101" Grid.Column="3" HorizontalAlignment="Right" Style="{StaticResource LabelStyle}" />
+                        <ScrollViewer Grid.Row="1" Grid.ColumnSpan="3" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                            <Grid Name="grdGCMeasurementItems" Row="1" ColumnSpan="3" Margin="5,10,5,5" VerticalAlignment="Top">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition />
+                                    <ColumnDefinition />
+                                    <ColumnDefinition />
+                                </Grid.ColumnDefinitions>
+                            </Grid>
+                        </ScrollViewer>
+                    </Grid>
+                </Grid>
+            </TabItem>
+            <TabItem Name="tiBlueTrou" DockPanel.Dock="Left" Style="{StaticResource BlueTrouTabItemStyle}">
+                <Grid Background="#deebf7">
+                    <Grid Margin="0,4,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition />
+                            <ColumnDefinition />
+                            <ColumnDefinition />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition />
+                        </Grid.RowDefinitions>
+                        <StackPanel Background="{StaticResource NormalBrush}" Orientation="Horizontal" Grid.ColumnSpan="4">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition />
+                                    <ColumnDefinition />
+                                    <ColumnDefinition />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                            </Grid>
+                        </StackPanel>
+                        <Label Name="lblBTName" Content="John Smith" Style="{StaticResource LabelStyle}" />
+                        <Label Name="lblBTID" Content="4114" Grid.Column="1" Style="{StaticResource LabelStyle}" />
+                        <Label Name="lblBTAR" Grid.Column="1" Content="A" Margin="-50,0,0,0" VerticalContentAlignment="Center" Style="{StaticResource IncrementLabelAR}" />
+                        <Image Name="imgBTPFC" Grid.Column="1" Source="Images/PFC.png" Width="35" Height="30" Margin="0,0,0,0" Visibility="Hidden" />
+                        <Label Name="lblBTDate" Grid.Column="2" Style="{StaticResource LabelStyle}" Width="100" HorizontalAlignment="Left" Height="Auto" VerticalContentAlignment="Center" />
+                        <Label Name="lblBTSe" Content="| " Grid.Column="2" HorizontalAlignment="Center" />
+                        <Label Name="lblBTNum" Content="PLT2101" Grid.Column="3" HorizontalAlignment="Right" Style="{StaticResource LabelStyle}" />
+                        <ScrollViewer Grid.Row="1" Grid.ColumnSpan="3" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" VerticalAlignment="Top">
+                            <Grid Name="grdBTMeasurementItems" Row="1" ColumnSpan="3" Margin="5,10,5,5" VerticalAlignment="Top">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition />
+                                    <ColumnDefinition />
+                                    <ColumnDefinition />
+                                </Grid.ColumnDefinitions>
+                            </Grid>
+                        </ScrollViewer>
+                    </Grid>
+                </Grid>
+            </TabItem>
+            <TabItem Name="tiGreenTrou" DockPanel.Dock="Left" Style="{StaticResource GreenTrouTabItemStyle}">
+                <Grid Background="#e2f0d9">
+                    <Grid Margin="0,4,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition />
+                            <ColumnDefinition />
+                            <ColumnDefinition />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition />
+                        </Grid.RowDefinitions>
+                        <StackPanel Background="{StaticResource NormalBrush}" Orientation="Horizontal" Grid.ColumnSpan="4">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition />
+                                    <ColumnDefinition />
+                                    <ColumnDefinition />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                            </Grid>
+                        </StackPanel>
+                        <Label Name="lblGTName" Content="John Smith" Style="{StaticResource LabelStyle}" />
+                        <Label Name="lblGTID" Content="4114" Grid.Column="1" Style="{StaticResource LabelStyle}" />
+                        <Label Name="lblGTAR" Grid.Column="1" Content="A" Margin="-50,0,0,0" VerticalContentAlignment="Center" Style="{StaticResource IncrementLabelAR}" />
+                        <Image Name="imgGTPFC" Grid.Column="1" Source="Images/PFC.png" Width="35" Height="30" Margin="0,0,0,0" Visibility="Hidden" />
+                        <Label Name="lblGTDate" Grid.Column="2" Style="{StaticResource LabelStyle}" Width="100" HorizontalAlignment="Left" Height="Auto" VerticalContentAlignment="Center" />
+                        <Label Name="lblGTSe" Content="| " Grid.Column="2" HorizontalAlignment="Center" />
+                        <Label Name="lblGTNum" Content="PLT2101" Grid.Column="3" HorizontalAlignment="Right" Style="{StaticResource LabelStyle}" />
+                        <ScrollViewer Grid.Row="1" Grid.ColumnSpan="3" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" VerticalAlignment="Top">
+                            <Grid Name="grdGTMeasurementItems" Row="1" ColumnSpan="3" Margin="5,10,5,5" VerticalAlignment="Top">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition />
+                                    <ColumnDefinition />
+                                    <ColumnDefinition />
+                                </Grid.ColumnDefinitions>
+                            </Grid>
+                        </ScrollViewer>
+                    </Grid>
+                </Grid>
+            </TabItem>
+            <TabItem Name="tiPFC" DockPanel.Dock="Left" Style="{StaticResource PFCTabItemStyle}">
+                <Grid Margin="0,0,0,0" Background="#ffffff">
+                    <Grid Margin="0,4,0,0" VerticalAlignment="Top">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition />
+                            <ColumnDefinition />
+                            <ColumnDefinition />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition />
+                        </Grid.RowDefinitions>
+                        <StackPanel Background="{StaticResource NormalBrush}" Orientation="Horizontal" Grid.ColumnSpan="4">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                            </Grid>
+                        </StackPanel>
+                        <Label Name="lblPFCName" Content="John Smith" Style="{StaticResource LabelStyle}" />
+                        <Label Name="lblPFCID" Grid.Column="1" Content="4114" Style="{StaticResource LabelStyle}" />
+                        <Label Name="lblPFCAR" Margin="-50,0,0,0" Grid.Column="1" Content="A" Style="{StaticResource IncrementLabelAR}" />
+                        <Image Name="imgPFCPFC" Grid.Column="1" Source="Images/PFC.png" Width="35" Height="30" Margin="0,0,0,0" Visibility="Hidden" />
+                        <Label Name="lblPFCDate" Grid.Column="2" Style="{StaticResource LabelStyle}" Width="100" HorizontalAlignment="Left" Height="Auto" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" />
+                        <Label Name="lblPFCSe" Content="| " Grid.Column="2" HorizontalAlignment="Center" />
+                        <Label Name="lblPFCNum" Content="PLT2101" Grid.Column="3" HorizontalAlignment="Right" Style="{StaticResource LabelStyle}" />
+                        <ScrollViewer Grid.Row="1" Grid.ColumnSpan="3" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" VerticalAlignment="Top">
+                            <Grid Name="grdPFCMeasurementItems" Row="1" ColumnSpan="3" Margin="5,10,5,5">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition />
+                                    <ColumnDefinition />
+                                    <ColumnDefinition />
+                                </Grid.ColumnDefinitions>
+                            </Grid>
+                        </ScrollViewer>
+                    </Grid>
+                </Grid>
+            </TabItem>
+            <TabItem Name="tiDM" DockPanel.Dock="Left" Style="{StaticResource DMTabItemStyle}">
+                <Grid Margin="0,4,0,0" VerticalAlignment="Top">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition />
+                        <ColumnDefinition />
+                        <ColumnDefinition />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition />
+                    </Grid.RowDefinitions>
+                    <StackPanel Background="{StaticResource NormalBrush}" Orientation="Horizontal" Grid.ColumnSpan="4">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                        </Grid>
+                    </StackPanel>
+                    <Label Name="lblDName" Content="John Smith" Style="{StaticResource LabelStyle}" />
+                    <Label Name="lblDID" Grid.Column="1" Content="4114" Style="{StaticResource LabelStyle}" />
+                    <Label Name="lblDAR" Margin="-50,0,0,0" Grid.Column="1" Content="A" Style="{StaticResource IncrementLabelAR}" />
+                    <Image Name="imgDPFC" Grid.Column="1" Visibility="Hidden" />
+                    <Label Name="lblDDate" Grid.Column="2" Style="{StaticResource LabelStyle}" Width="100" HorizontalAlignment="Left" Height="Auto" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" />
+                    <Label Name="lblDSe" Content="| " Grid.Column="2" HorizontalAlignment="Center" />
+                    <Label Name="lblDNum" Content="PLT2101" Grid.Column="3" HorizontalAlignment="Right" Style="{StaticResource LabelStyle}" />
+                    <ScrollViewer Grid.Row="1" Grid.ColumnSpan="3" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" VerticalAlignment="Top">
+                        <Grid Name="grdDMMeasurementItems" Row="1" ColumnSpan="3" Margin="5,0,5,5">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="300" />
+                                <ColumnDefinition Width="300" />
+                            </Grid.ColumnDefinitions>
+                        </Grid>
+                    </ScrollViewer>
+                </Grid>
+            </TabItem>
+            <TabItem DockPanel.Dock="Right" Style="{StaticResource TabHomeButtonStyle}" ToolTip="Home" MouseUp="btnHome_Click" />
+            <TabItem Name="tiMore" Header="More" DockPanel.Dock="Right" Style="{StaticResource MoreTabItemStyle}">
+                <Grid Margin="0,4,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition />
+                        <ColumnDefinition />
+                        <ColumnDefinition />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition />
+                    </Grid.RowDefinitions>
+                    <StackPanel Background="{StaticResource NormalBrush}" Orientation="Horizontal" Grid.ColumnSpan="4">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition />
+                                <ColumnDefinition />
+                                <ColumnDefinition />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                        </Grid>
+                    </StackPanel>
+                    <Label Name="lblMName" Content="John Smith" Style="{StaticResource LabelStyle}" />
+                    <Label Name="lblMID" Content="4114" Grid.Column="1" Style="{StaticResource LabelStyle}" />
+                    <Label Name="lblMAR" Grid.Column="1" Content="A" Margin="-50,0,0,0" VerticalContentAlignment="Center" Style="{StaticResource IncrementLabelAR}" />
+                    <Image Name="imgMPFC" Grid.Column="1" Source="Images/PFC.png" Width="35" Height="30" Margin="0,0,0,0" Visibility="Hidden" />
+                    <Label Name="lblMDate" Grid.Column="2" Style="{StaticResource LabelStyle}" Width="100" HorizontalAlignment="Left" Height="Auto" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" />
+                    <Label Name="lblMSe" Content="| " Grid.Column="2" HorizontalAlignment="Center" />
+                    <Label Name="lblMNum" Content="PLT2101" Grid.Column="3" HorizontalAlignment="Right" Style="{StaticResource LabelStyle}" />
+                    <ScrollViewer Grid.Row="1" Grid.ColumnSpan="3" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" VerticalAlignment="Top">
+                        <Grid Name="grdMoreMeasurementItems" Row="1" ColumnSpan="3" Margin="5,10,5,5" VerticalAlignment="Top">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition />
+                                <ColumnDefinition />
+                                <ColumnDefinition />
+                            </Grid.ColumnDefinitions>
+                        </Grid>
+                    </ScrollViewer>
+                </Grid>
+            </TabItem>
+            <TabItem Name="tiCam" Header="Cam" DockPanel.Dock="Right" Style="{StaticResource CamTabItemStyle}">
+                <Grid Margin="0,4,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition />
+                        <ColumnDefinition />
+                        <ColumnDefinition />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition />
+                    </Grid.RowDefinitions>
+                    <StackPanel Background="{StaticResource NormalBrush}" Orientation="Horizontal" Grid.ColumnSpan="4">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition />
+                                <ColumnDefinition />
+                                <ColumnDefinition />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                        </Grid>
+                    </StackPanel>
+                    <Label Name="lblcamName" Content="John Smith" Style="{StaticResource LabelStyle}" />
+                    <Label Name="lblcamID" Content="4114" Grid.Column="1" Style="{StaticResource LabelStyle}" />
+                    <Label Name="lblcamAR" Grid.Column="1" Content="A" Margin="-50,0,0,0" VerticalContentAlignment="Center" Style="{StaticResource IncrementLabelAR}" />
+                    <Image Name="imgcamPFC" Grid.Column="1" Source="Images/PFC.png" Width="35" Height="30" Margin="0,0,0,0" Visibility="Hidden" />
+                    <Label Name="lblCamDate" Grid.Column="2" Style="{StaticResource LabelStyle}" Width="100" HorizontalAlignment="Left" Height="Auto" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" />
+                    <Label Name="lblCamSe" Content="| " Grid.Column="2" HorizontalAlignment="Center" />
+                    <Label Name="lblcamNum" Content="PLT2101" Grid.Column="3" HorizontalAlignment="Right" Style="{StaticResource LabelStyle}" />
+                    <ScrollViewer Grid.Row="1" Grid.ColumnSpan="3" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" VerticalAlignment="Top">
+                        <Grid Name="grdCamMeasurementItems" Row="1" ColumnSpan="3" Margin="5,10,5,5" VerticalAlignment="Top">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition />
+                                <ColumnDefinition />
+                                <ColumnDefinition />
+                            </Grid.ColumnDefinitions>
+                        </Grid>
+                    </ScrollViewer>
+                </Grid>
+            </TabItem>
+        </TabControl>
+        <StackPanel>
+            <Popup Name="AlterationDetailPopup" IsOpen="False" StaysOpen="True" PopupAnimation="Fade" AllowsTransparency="True" Width="330" Height="280" Placement="Top" PlacementTarget="{Binding ElementName=btnNotes}">
+                <Border BorderBrush="#FF000000" BorderThickness="1" CornerRadius="6,6,6,6" Background="#E2E2E2">
+                    <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                        <Grid Name="grdPopup">
+                            <Grid.RowDefinitions>
+                                <RowDefinition />
+                                <RowDefinition />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition />
+                                <ColumnDefinition />
+                            </Grid.ColumnDefinitions>
+                            <Label Name="lblTitle" Content="Make Notes" VerticalContentAlignment="Center" Margin="8,0,0,0" />
+                            <Button Name="txtblckClose" Content="X" Grid.Column="1" HorizontalAlignment="Right" Style="{StaticResource GlassButton}" Width="25" Height="30" Foreground="#FFFF0000" Margin="0,0,8,0" Click="txtblckClose_Click" />
+                            <TextBox Name="txtNotes" Width="300" Height="235" Grid.Row="1" Grid.ColumnSpan="2" TextWrapping="Wrap" MaxLength="1000" ScrollViewer.VerticalScrollBarVisibility="Auto" />
+                        </Grid>
+                    </ScrollViewer>
+                </Border>
+            </Popup>
+        </StackPanel>
+        <Grid Row="1" Background="#ffffff">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition Width="5" />
+                <ColumnDefinition />
+                <ColumnDefinition Width="5" />
+                <ColumnDefinition />
+                <ColumnDefinition Width="5" />
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+            <Button Name="btnNotes" Background="#00FFFFFF" BorderBrush="#00FFFFFF" BorderThickness="0" Click="btnNotes_Click">
+                <Image Source="Images/Notes.png" />
+            </Button>
+            <Button Name="btnClear" Grid.Column="2" Background="#00FFFFFF" BorderBrush="#00FFFFFF" BorderThickness="0" Click="btnClear_Click">
+                <Image Source="Images/Clear.png" />
+            </Button>
+            <Button Name="btnSubmit" Grid.Column="6" Background="#00FFFFFF" BorderBrush="#00FFFFFF" BorderThickness="0" Click="btnSubmit_Click" PreviewMouseDown="btnSubmit_PreviewKeyDown">
+                <Image Source="Images/Submit.png" />
+            </Button>
+            <L:LoadingAnimation x:Name="Loading" Grid.Column="6" Height="55" Width="55" HorizontalAlignment="Center" VerticalAlignment="Top" Visibility="Hidden" />
+            <TextBlock Grid.Column="4" Background="#FFFFFFFF">
+        <Grid>
+          <Label Margin="118,5,0,3" HorizontalAlignment="Center" Width="122" Height="60">
+            <Control.Background>
+              <ImageBrush ImageSource="Images/Ellipse.png" />
+            </Control.Background>
+          </Label>
+          <Button Name="btnPlus" Style="{StaticResource RoundedPlusImageButton}" Margin="64,-5,0,0" Click="Button_Click" />
+          <Button Name="btnMinus" Style="{StaticResource RoundedPlusImageButton}" Margin="156,-5,0,1" Width="36" Height="36" Click="Button_Click_1" />
+        </Grid>
+            </TextBlock>
+            <TextBlock Grid.Column="1" Background="#FFFFFF" />
+            <TextBlock Grid.Column="3" Background="#FFFFFF" />
+            <TextBlock Grid.Column="5" Background="#FFFFFF" />
+        </Grid>
+    </Grid>
+</Window>

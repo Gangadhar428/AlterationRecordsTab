@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tns="http://tempuri.org/" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" name="SonaBendService" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://tempuri.org/Imports">
+      <xsd:import schemaLocation="http://localhost/AlterationRecordsService/SonaBendService.svc?xsd=xsd0" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="http://localhost/AlterationRecordsService/SonaBendService.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="http://localhost/AlterationRecordsService/SonaBendService.svc?xsd=xsd2" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+      <xsd:import schemaLocation="http://localhost/AlterationRecordsService/SonaBendService.svc?xsd=xsd3" />
+      <xsd:import schemaLocation="http://localhost/AlterationRecordsService/SonaBendService.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/System.Data" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="ISonaBendService_DoWork_InputMessage">
+    <wsdl:part name="parameters" element="tns:DoWork" />
+  </wsdl:message>
+  <wsdl:message name="ISonaBendService_DoWork_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DoWorkResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISonaBendService_GetData_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetData" />
+  </wsdl:message>
+  <wsdl:message name="ISonaBendService_GetData_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDataResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISonaBendService_UpdateFileStatus_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateFileStatus" />
+  </wsdl:message>
+  <wsdl:message name="ISonaBendService_UpdateFileStatus_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateFileStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISonaBendService_StreamUsers_InputMessage">
+    <wsdl:part name="parameters" element="tns:StreamUsers" />
+  </wsdl:message>
+  <wsdl:message name="ISonaBendService_StreamUsers_OutputMessage">
+    <wsdl:part name="parameters" element="tns:StreamUsersResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISonaBendService_GetRecruits_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetRecruits" />
+  </wsdl:message>
+  <wsdl:message name="ISonaBendService_GetRecruits_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetRecruitsResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISonaBendService_GetRecruitsData_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetRecruitsData" />
+  </wsdl:message>
+  <wsdl:message name="ISonaBendService_GetRecruitsData_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetRecruitsDataResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISonaBendService_GetRecruitsMeasurementData_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetRecruitsMeasurementData" />
+  </wsdl:message>
+  <wsdl:message name="ISonaBendService_GetRecruitsMeasurementData_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetRecruitsMeasurementDataResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISonaBendService_GetRecruitsMeasurementDataDM_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetRecruitsMeasurementDataDM" />
+  </wsdl:message>
+  <wsdl:message name="ISonaBendService_GetRecruitsMeasurementDataDM_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetRecruitsMeasurementDataDMResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISonaBendService_GetRecruitsMeasurementDataPFC_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetRecruitsMeasurementDataPFC" />
+  </wsdl:message>
+  <wsdl:message name="ISonaBendService_GetRecruitsMeasurementDataPFC_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetRecruitsMeasurementDataPFCResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISonaBendService_GetSFile_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetSFile" />
+  </wsdl:message>
+  <wsdl:message name="ISonaBendService_GetSFile_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetSFileResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISonaBendService_UploadFile_InputMessage">
+    <wsdl:part name="parameters" element="tns:UploadFile" />
+  </wsdl:message>
+  <wsdl:message name="ISonaBendService_UploadFile_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UploadFileResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISonaBendService_CheckAndUpload_InputMessage">
+    <wsdl:part name="parameters" element="tns:CheckAndUpload" />
+  </wsdl:message>
+  <wsdl:message name="ISonaBendService_CheckAndUpload_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CheckAndUploadResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISonaBendService_CheckAndUploadWithDMData_InputMessage">
+    <wsdl:part name="parameters" element="tns:CheckAndUploadWithDMData" />
+  </wsdl:message>
+  <wsdl:message name="ISonaBendService_CheckAndUploadWithDMData_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CheckAndUploadWithDMDataResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISonaBendService_InsertMacLog_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertMacLog" />
+  </wsdl:message>
+  <wsdl:message name="ISonaBendService_InsertMacLog_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertMacLogResponse" />
+  </wsdl:message>
+  <wsdl:portType name="ISonaBendService">
+    <wsdl:operation name="DoWork">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISonaBendService/DoWork" message="tns:ISonaBendService_DoWork_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISonaBendService/DoWorkResponse" message="tns:ISonaBendService_DoWork_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetData">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISonaBendService/GetData" message="tns:ISonaBendService_GetData_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISonaBendService/GetDataResponse" message="tns:ISonaBendService_GetData_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateFileStatus">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISonaBendService/UpdateFileStatus" message="tns:ISonaBendService_UpdateFileStatus_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISonaBendService/UpdateFileStatusResponse" message="tns:ISonaBendService_UpdateFileStatus_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="StreamUsers">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISonaBendService/StreamUsers" message="tns:ISonaBendService_StreamUsers_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISonaBendService/StreamUsersResponse" message="tns:ISonaBendService_StreamUsers_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetRecruits">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISonaBendService/GetRecruits" message="tns:ISonaBendService_GetRecruits_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISonaBendService/GetRecruitsResponse" message="tns:ISonaBendService_GetRecruits_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetRecruitsData">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISonaBendService/GetRecruitsData" message="tns:ISonaBendService_GetRecruitsData_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISonaBendService/GetRecruitsDataResponse" message="tns:ISonaBendService_GetRecruitsData_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetRecruitsMeasurementData">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISonaBendService/GetRecruitsMeasurementData" message="tns:ISonaBendService_GetRecruitsMeasurementData_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISonaBendService/GetRecruitsMeasurementDataResponse" message="tns:ISonaBendService_GetRecruitsMeasurementData_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetRecruitsMeasurementDataDM">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISonaBendService/GetRecruitsMeasurementDataDM" message="tns:ISonaBendService_GetRecruitsMeasurementDataDM_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISonaBendService/GetRecruitsMeasurementDataDMResponse" message="tns:ISonaBendService_GetRecruitsMeasurementDataDM_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetRecruitsMeasurementDataPFC">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISonaBendService/GetRecruitsMeasurementDataPFC" message="tns:ISonaBendService_GetRecruitsMeasurementDataPFC_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISonaBendService/GetRecruitsMeasurementDataPFCResponse" message="tns:ISonaBendService_GetRecruitsMeasurementDataPFC_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSFile">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISonaBendService/GetSFile" message="tns:ISonaBendService_GetSFile_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISonaBendService/GetSFileResponse" message="tns:ISonaBendService_GetSFile_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UploadFile">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISonaBendService/UploadFile" message="tns:ISonaBendService_UploadFile_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISonaBendService/UploadFileResponse" message="tns:ISonaBendService_UploadFile_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckAndUpload">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISonaBendService/CheckAndUpload" message="tns:ISonaBendService_CheckAndUpload_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISonaBendService/CheckAndUploadResponse" message="tns:ISonaBendService_CheckAndUpload_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckAndUploadWithDMData">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISonaBendService/CheckAndUploadWithDMData" message="tns:ISonaBendService_CheckAndUploadWithDMData_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISonaBendService/CheckAndUploadWithDMDataResponse" message="tns:ISonaBendService_CheckAndUploadWithDMData_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertMacLog">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISonaBendService/InsertMacLog" message="tns:ISonaBendService_InsertMacLog_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISonaBendService/InsertMacLogResponse" message="tns:ISonaBendService_InsertMacLog_OutputMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="BasicHttpBinding_ISonaBendService" type="tns:ISonaBendService">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="DoWork">
+      <soap:operation soapAction="http://tempuri.org/ISonaBendService/DoWork" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetData">
+      <soap:operation soapAction="http://tempuri.org/ISonaBendService/GetData" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateFileStatus">
+      <soap:operation soapAction="http://tempuri.org/ISonaBendService/UpdateFileStatus" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="StreamUsers">
+      <soap:operation soapAction="http://tempuri.org/ISonaBendService/StreamUsers" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRecruits">
+      <soap:operation soapAction="http://tempuri.org/ISonaBendService/GetRecruits" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRecruitsData">
+      <soap:operation soapAction="http://tempuri.org/ISonaBendService/GetRecruitsData" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRecruitsMeasurementData">
+      <soap:operation soapAction="http://tempuri.org/ISonaBendService/GetRecruitsMeasurementData" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRecruitsMeasurementDataDM">
+      <soap:operation soapAction="http://tempuri.org/ISonaBendService/GetRecruitsMeasurementDataDM" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRecruitsMeasurementDataPFC">
+      <soap:operation soapAction="http://tempuri.org/ISonaBendService/GetRecruitsMeasurementDataPFC" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSFile">
+      <soap:operation soapAction="http://tempuri.org/ISonaBendService/GetSFile" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UploadFile">
+      <soap:operation soapAction="http://tempuri.org/ISonaBendService/UploadFile" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckAndUpload">
+      <soap:operation soapAction="http://tempuri.org/ISonaBendService/CheckAndUpload" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckAndUploadWithDMData">
+      <soap:operation soapAction="http://tempuri.org/ISonaBendService/CheckAndUploadWithDMData" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertMacLog">
+      <soap:operation soapAction="http://tempuri.org/ISonaBendService/InsertMacLog" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="SonaBendService">
+    <wsdl:port name="BasicHttpBinding_ISonaBendService" binding="tns:BasicHttpBinding_ISonaBendService">
+      <soap:address location="http://localhost/AlterationRecordsService/SonaBendService.svc" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>
